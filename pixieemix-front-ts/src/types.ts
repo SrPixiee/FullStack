@@ -19,7 +19,7 @@ export interface RoleDto {
   name: Role;
 }
 
-/** Categoría = familia de productos de PixieeMix (Música, Merch, Audio, ...). */
+
 export interface Category {
   id: number;
   name: string;
@@ -31,7 +31,7 @@ export interface CategoryInput {
   color: string;
 }
 
-/** Producto de PixieeMix, identificado por sku. */
+
 export interface Product {
   id: number;
   sku: number;
@@ -39,6 +39,7 @@ export interface Product {
   price: number;
   stock: number;
   imageUrl: string;
+  description?: string;
   categories: Category[];
 }
 
@@ -48,6 +49,7 @@ export interface ProductInput {
   price: number;
   stock: number;
   imageUrl: string;
+  description?: string;
   categoryIds: number[];
 }
 

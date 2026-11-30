@@ -19,15 +19,24 @@ const CartContext = createContext<CartValue | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>(() =>
-    // Se filtran entradas con forma inválida (datos viejos o editados a mano)
     readStorage<CartItem[]>(STORAGE_KEY, []).filter((i) => i?.product?.id && i.quantity > 0),
   );
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items]);
 
-  const addToCart = (product: Product) => setItems((prev) => addItem(prev, product));
+  useEffect(() => {
+    if (!toastMessage) return;
+    const timer = setTimeout(() => setToastMessage(null), 2500);
+    return () => clearTimeout(timer);
+  }, [toastMessage]);
+
+  const addToCart = (product: Product) => {
+  setItems((prev) => addItem(prev, product));
+  setToastMessage(`"${product.name}" se agregó al carrito`);
+};
   const setQuantity = (productId: number, quantity: number) =>
     setItems((prev) => setItemQuantity(prev, productId, quantity));
   const removeFromCart = (productId: number) => setItems((prev) => removeItem(prev, productId));
@@ -39,6 +48,24 @@ export function CartProvider({ children }: { children: ReactNode }) {
   return (
     <CartContext.Provider value={{ items, addToCart, setQuantity, removeFromCart, clearCart, totalItems, totalPrice }}>
       {children}
+      {toastMessage && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '20px',
+            right: '20px',
+            backgroundColor: '#16a34a',
+            color: '#ffffff',
+            padding: '12px 18px',
+            borderRadius: '8px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
+            zIndex: 9999,
+            fontWeight: 500,
+          }}
+        >
+          ✓ {toastMessage}
+        </div>
+      )}
     </CartContext.Provider>
   );
 }
