@@ -52,10 +52,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
         <div
           style={{
             position: 'fixed',
-            bottom: '20px',
-            right: '20px',
-            backgroundColor: '#16a34a',
-            color: '#ffffff',
+            bottom: '80px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            backgroundColor: '#6ce4da',
+            color: '#000000',
             padding: '12px 18px',
             borderRadius: '8px',
             boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
