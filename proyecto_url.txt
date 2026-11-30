@@ -1,0 +1,4 @@
+Frontend: http://pixieemix-srpixiee-2026.s3-website-us-east-1.amazonaws.com
+API:      http://54.221.68.203/api/products
+Swagger:  http://54.221.68.203/swagger-ui/index.html
+Repositorio: https://github.com/SrPixiee/FullStack
