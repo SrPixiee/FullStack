@@ -1,0 +1,54 @@
+# Despliegue: mysql + api. MySQL NO publica puertos hacia fuera; solo la API en 80:8080.
+# Uso: docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: pixieemix-prod-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: pixieemix
+      MYSQL_USER: ${DB_USER:-pixieemix}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD}
+      TZ: America/Santiago
+    volumes:
+      - pixieemix_mysql_data_prod:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pixieemix-spring-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "80:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET (mínimo 32 caracteres)}
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-120}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: pixieemix
+      DB_USER: ${DB_USER:-pixieemix}
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@pixieemix.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Define ADMIN_PASSWORD}
+      DEMO_USER_EMAIL: ${DEMO_USER_EMAIL:-jperez@pixieemix.com}
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:?Define DEMO_USER_PASSWORD}
+      DEMO_USER2_EMAIL: ${DEMO_USER2_EMAIL:-mrojas@pixieemix.com}
+      DEMO_USER2_PASSWORD: ${DEMO_USER2_PASSWORD:?Define DEMO_USER2_PASSWORD}
+      DEMO_USER3_EMAIL: ${DEMO_USER3_EMAIL:-cbravo@pixieemix.com}
+      DEMO_USER3_PASSWORD: ${DEMO_USER3_PASSWORD:?Define DEMO_USER3_PASSWORD}
+
+volumes:
+  pixieemix_mysql_data_prod:

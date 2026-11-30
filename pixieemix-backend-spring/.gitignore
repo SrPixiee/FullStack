@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# La plantilla de producción sí se versiona
+!.env.prod.example

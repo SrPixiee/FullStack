@@ -1,0 +1,57 @@
+# Todos los valores sensibles se pueden override con variables de entorno.
+# Los valores después de ":" son SOLO para desarrollo local.
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: pixieemix-api
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    # MySQL de desarrollo en el puerto 3307 (el 3306 suele estar ocupado en Duoc).
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/${DB_NAME:pixieemix}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago
+    username: ${DB_USER:pixieemix}
+    password: ${DB_PASSWORD:pixiee3312}
+  jpa:
+    hibernate:
+      ddl-auto: update   # en producción usar "validate" + migraciones (Flyway)
+    open-in-view: false
+    show-sql: false
+
+# Swagger: activo en desarrollo (perfil dev por defecto).
+# En producción: SPRING_PROFILES_ACTIVE=prod y SWAGGER_ENABLED=false.
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /swagger-ui.html
+    operations-sorter: method
+    display-request-duration: true
+  default-produces-media-type: application/json
+
+app:
+  jwt:
+    # Mínimo 32 caracteres. Si se deja vacío se genera una clave aleatoria al iniciar
+    # (los tokens dejan de servir cada vez que se reinicia la API).
+    secret: ${JWT_SECRET:}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  cors:
+    # Orígenes permitidos separados por coma
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  # Seed de desarrollo: 4 cuentas. Las contraseñas se guardan SIEMPRE con BCrypt.
+  # No se añadió el campo "activo": las 4 cuentas quedan activas (ver README).
+  seed:
+    admin-email: ${ADMIN_EMAIL:admin@pixieemix.com}
+    admin-password: ${ADMIN_PASSWORD:Admin123}
+    user-email: ${DEMO_USER_EMAIL:jperez@pixieemix.com}
+    user-password: ${DEMO_USER_PASSWORD:User123}
+    user2-email: ${DEMO_USER2_EMAIL:mrojas@pixieemix.com}
+    user2-password: ${DEMO_USER2_PASSWORD:User123}
+    user3-email: ${DEMO_USER3_EMAIL:cbravo@pixieemix.com}
+    user3-password: ${DEMO_USER3_PASSWORD:User123}
