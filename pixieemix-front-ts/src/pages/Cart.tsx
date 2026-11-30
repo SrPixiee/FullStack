@@ -1,15 +1,24 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { errorMessage, ordersApi } from '../api';
+import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { formatPrice, productImage } from '../utils';
 
 export default function Cart() {
   const { items, setQuantity, removeFromCart, clearCart, totalPrice } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
   async function handleCheckout() {
+    // El carrito se puede armar sin cuenta; para confirmar el pedido se pide iniciar sesión.
+    // Los productos se conservan (localStorage) y se vuelve al carrito después de ingresar.
+    if (!user) {
+      navigate('/login', { state: { from: '/carrito' } });
+      return;
+    }
     setStatus('loading');
     try {
       // Checkout sin pago: solo qué y cuánto. El backend valida stock y calcula el total.
@@ -72,9 +81,10 @@ export default function Cart() {
         <button className="btn btn-ghost" onClick={clearCart}>Vaciar carrito</button>
         <div className="total">Total: <strong>{formatPrice(totalPrice)}</strong></div>
         <button className="btn" onClick={handleCheckout} disabled={status === 'loading'}>
-          {status === 'loading' ? 'Procesando…' : 'Confirmar pedido'}
+          {status === 'loading' ? 'Procesando…' : user ? 'Confirmar pedido' : 'Iniciar sesión para confirmar'}
         </button>
       </div>
+      {!user && <p className="hint">Tus productos se guardan. Inicia sesión para confirmar el pedido.</p>}
       <p className="hint">Confirmación sin pago: no se solicitan datos de tarjeta.</p>
       {status === 'error' && <p className="error">{message}</p>}
     </section>

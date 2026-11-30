@@ -71,7 +71,10 @@ export const authApi = {
   refresh: () => request<AuthResponse>('/auth/refresh', { method: 'POST' }),
 };
 
-export const productsApi = crud<Product, ProductInput>('/products');
+export const productsApi = {
+  ...crud<Product, ProductInput>('/products'),
+  get: (id: number) => request<Product>(`/products/${id}`),
+};
 export const categoriesApi = crud<Category, CategoryInput>('/categories');
 export const usersApi = crud<User, UserInput>('/users');
 export const rolesApi = { list: () => request<RoleDto[]>('/roles') };

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import type { Product } from '../types';
 import { formatPrice, productImage } from '../utils';
@@ -11,8 +12,10 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <article className="card h-100">
       <span className="sku">SKU {product.sku}</span>
-      <img src={productImage(product.imageUrl)} alt={product.name} loading="lazy" />
-      <h3>{product.name}</h3>
+      <Link to={`/productos/${product.id}`} className="card-link">
+        <img src={productImage(product.imageUrl)} alt={product.name} loading="lazy" />
+        <h3>{product.name}</h3>
+      </Link>
       <div className="categories">
         {product.categories.map((c) => (
           <CategoryChip key={c.id} category={c} />

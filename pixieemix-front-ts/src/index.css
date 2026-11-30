@@ -75,6 +75,10 @@ body { background: var(--bg); color: var(--text); }
 .card img { width: 140px; height: 140px; object-fit: contain; }
 .card h3 { margin: 0.3rem 0; }
 .card .btn { width: 100%; margin-top: auto; }
+.card-link { color: inherit; text-decoration: none; display: flex; flex-direction: column; align-items: center; }
+.card-link:hover h3 { color: var(--primary); }
+.sku-detail { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.product-detail img { max-height: 380px; object-fit: contain; }
 .sku { position: absolute; top: 0.6rem; right: 0.8rem; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
 .price { font-size: 1.2rem; font-weight: 800; margin: 0.4rem 0 0; }
 .stock { color: var(--muted); font-size: 0.85rem; margin: 0.2rem 0 0.8rem; }

@@ -12,6 +12,7 @@ import Catalog from './pages/Catalog';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import MyOrders from './pages/MyOrders';
+import ProductDetail from './pages/ProductDetail';
 import Register from './pages/Register';
 
 export default function App() {
@@ -22,9 +23,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/productos" element={<Catalog />} />
+          <Route path="/productos/:id" element={<ProductDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Register />} />
-          <Route path="/carrito" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+          <Route path="/carrito" element={<Cart />} />
           <Route path="/mis-compras" element={<ProtectedRoute><MyOrders /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute role="ADMIN"><AdminLayout /></ProtectedRoute>}>
             <Route index element={<Navigate to="productos" replace />} />

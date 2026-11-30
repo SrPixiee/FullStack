@@ -1,5 +1,6 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
 import { CartProvider } from '../context/CartContext';
 import type { Product } from '../types';
 import ProductCard from './ProductCard';
@@ -18,7 +19,7 @@ describe('ProductCard (DOM)', () => {
 
   const render = (p: Product) =>
     act(() => {
-      root.render(<CartProvider><ProductCard product={p} /></CartProvider>);
+      root.render(<MemoryRouter><CartProvider><ProductCard product={p} /></CartProvider></MemoryRouter>);
     });
 
   beforeEach(() => {
